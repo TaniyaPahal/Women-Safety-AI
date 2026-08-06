@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+
+{% block title %}Register | Women Safety AI{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white text-center">
+
+                    <h2>
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Create Account
+
+                    </h2>
+
+                    <p class="mb-0">
+
+                        Join Women Safety AI
+
+                    </p>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form action="/register" method="POST">
+
+                        <!-- Name -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Full Name
+
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="name"
+                                placeholder="Enter Full Name"
+                                required>
+
+                        </div>
+
+                        <!-- Email & Phone -->
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Email
+
+                                </label>
+
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    name="email"
+                                    placeholder="Enter Email"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Phone Number
+
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    class="form-control"
+                                    name="phone"
+                                    placeholder="Enter Phone Number"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Gender & Age -->
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Gender
+
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    name="gender"
+                                    required>
+
+                                    <option value="">Select</option>
+                                    <option>Female</option>
+                                    <option>Male</option>
+                                    <option>Other</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Age
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    name="age"
+                                    min="10"
+                                    max="100"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Address -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Address
+
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                rows="3"
+                                name="address"
+                                placeholder="Enter Address"
+                                required></textarea>
+
+                        </div>
+
+                        <!-- Emergency Contact -->
+
+                        <h5 class="text-danger mt-4">
+
+                            Emergency Contact
+
+                        </h5>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Contact Name
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    name="emergency_name"
+                                    placeholder="Guardian Name"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Contact Number
+
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    class="form-control"
+                                    name="emergency_phone"
+                                    placeholder="Emergency Phone"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Password -->
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Password
+
+                                </label>
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="password"
+                                    name="password"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Confirm Password
+
+                                </label>
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="confirmPassword"
+                                    name="confirm_password"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Show Password -->
+
+                        <div class="form-check mb-3">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                onclick="togglePassword()">
+
+                            <label class="form-check-label">
+
+                                Show Password
+
+                            </label>
+
+                        </div>
+
+                        <!-- Terms -->
+
+                        <div class="form-check mb-4">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                required>
+
+                            <label class="form-check-label">
+
+                                I agree to the Terms & Conditions
+
+                            </label>
+
+                        </div>
+
+                        <!-- Register Button -->
+
+                        <div class="d-grid">
+
+                            <button
+                                class="btn btn-success btn-lg">
+
+                                <i class="fa-solid fa-user-check"></i>
+
+                                Register
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <hr>
+
+                    <div class="text-center">
+
+                        Already have an account?
+
+                        <a href="/login">
+
+                            Login Here
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+    let pass=document.getElementById("password");
+    let confirm=document.getElementById("confirmPassword");
+
+    if(pass.type==="password"){
+
+        pass.type="text";
+        confirm.type="text";
+
+    }
+
+    else{
+
+        pass.type="password";
+        confirm.type="password";
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

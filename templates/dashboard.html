@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Women Safety AI{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Welcome -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-8">
+
+            <h2 class="fw-bold">
+
+                👋 Welcome,
+                {{ session.get('username','User') }}
+
+            </h2>
+
+            <p class="text-muted">
+
+                Stay alert, stay safe. Your AI assistant is ready to help.
+
+            </p>
+
+        </div>
+
+        <div class="col-md-4 text-end">
+
+            <a href="/profile" class="btn btn-outline-primary">
+
+                <i class="fa-solid fa-user"></i>
+
+                Profile
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <i class="fa-solid fa-brain fa-3x text-primary mb-3"></i>
+
+                    <h2>
+
+                        95%
+
+                    </h2>
+
+                    <p>
+
+                        AI Accuracy
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <i class="fa-solid fa-shield-heart fa-3x text-danger mb-3"></i>
+
+                    <h2>
+
+                        {{ total_predictions|default(0) }}
+
+                    </h2>
+
+                    <p>
+
+                        Predictions
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <i class="fa-solid fa-comments fa-3x text-success mb-3"></i>
+
+                    <h2>
+
+                        24×7
+
+                    </h2>
+
+                    <p>
+
+                        AI Support
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow border-0 text-center h-100">
+
+                <div class="card-body">
+
+                    <i class="fa-solid fa-user-check fa-3x text-warning mb-3"></i>
+
+                    <h2>
+
+                        Active
+
+                    </h2>
+
+                    <p>
+
+                        Account Status
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="row mt-5">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h4>
+
+                        Quick Actions
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <a href="/predict"
+                               class="btn btn-danger w-100 btn-lg">
+
+                                <i class="fa-solid fa-brain"></i>
+
+                                AI Risk Prediction
+
+                            </a>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <a href="/chatbot"
+                               class="btn btn-success w-100 btn-lg">
+
+                                <i class="fa-solid fa-robot"></i>
+
+                                AI Chatbot
+
+                            </a>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <a href="/history"
+                               class="btn btn-warning w-100 btn-lg">
+
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                                Prediction History
+
+                            </a>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <a href="{{ url_for('sos') }}" class="btn btn-danger btn-lg w-100">
+                               <i class="fa-solid fa-triangle-exclamation"></i>
+                               Emergency SOS
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Risk Meter -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h5>
+
+                        Safety Status
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+
+                        Overall Safety Level
+
+                    </p>
+
+                    <div class="progress mb-4">
+
+                        <div
+                            class="progress-bar bg-success"
+                            style="width:85%;">
+
+                            85%
+
+                        </div>
+
+                    </div>
+
+                    <h5 class="text-success">
+
+                        Safe
+
+                    </h5>
+
+                    <p class="text-muted">
+
+                        No high-risk activity detected.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Activity -->
+
+    <div class="row mt-5">
+
+        <div class="col-lg-12">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-secondary text-white">
+
+                    <h4>
+
+                        Recent Activity
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-hover">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>Date</th>
+
+                            <th>Message</th>
+
+                            <th>Risk</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        {% if history %}
+
+                            {% for row in history %}
+
+                            <tr>
+
+                                <td>{{ row.date }}</td>
+
+                                <td>{{ row.message }}</td>
+
+                                <td>
+
+                                    {% if row.risk=="Danger" %}
+
+                                    <span class="badge bg-danger">
+
+                                        Danger
+
+                                    </span>
+
+                                    {% elif row.risk=="Alert" %}
+
+                                    <span class="badge bg-warning">
+
+                                        Alert
+
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="badge bg-success">
+
+                                        Safe
+
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="3"
+                                class="text-center">
+
+                                No Records Found
+
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

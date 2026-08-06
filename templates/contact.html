@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Women Safety AI{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="py-5 text-white text-center"
+style="background: linear-gradient(135deg,#8e44ad,#e91e63);">
+
+    <div class="container">
+
+        <h1 class="display-4 fw-bold">
+            Contact Us
+        </h1>
+
+        <p class="lead">
+            We'd love to hear from you. Feel free to contact us anytime.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT SECTION ================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="row">
+
+<!-- Contact Form -->
+
+<div class="col-lg-7">
+
+<div class="card shadow border-0 rounded-4">
+
+<div class="card-body p-4">
+
+<h3 class="mb-4">
+
+<i class="fa-solid fa-envelope text-primary"></i>
+
+Send Us a Message
+
+</h3>
+
+<form action="/contact" method="POST">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">Full Name</label>
+
+<input
+type="text"
+class="form-control"
+name="name"
+placeholder="Enter your name"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">Email</label>
+
+<input
+type="email"
+class="form-control"
+name="email"
+placeholder="Enter your email"
+required>
+
+</div>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Subject</label>
+
+<input
+type="text"
+class="form-control"
+name="subject"
+placeholder="Enter subject"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Message</label>
+
+<textarea
+class="form-control"
+rows="6"
+name="message"
+placeholder="Write your message..."
+required></textarea>
+
+</div>
+
+<button
+class="btn btn-primary btn-lg">
+
+<i class="fa-solid fa-paper-plane"></i>
+
+Send Message
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Contact Info -->
+
+<div class="col-lg-5">
+
+<div class="card shadow border-0 rounded-4 mb-4">
+
+<div class="card-body">
+
+<h4 class="mb-4">
+
+Contact Information
+
+</h4>
+
+<p>
+
+<i class="fa-solid fa-location-dot text-danger"></i>
+
+BCA Data Science Project
+
+</p>
+
+<p>
+
+<i class="fa-solid fa-envelope text-primary"></i>
+
+women.safety.ai@gmail.com
+
+</p>
+
+<p>
+
+<i class="fa-solid fa-phone text-success"></i>
+
++91 XXXXX XXXXX
+
+</p>
+
+<p>
+
+<i class="fa-solid fa-clock text-warning"></i>
+
+Monday - Saturday
+
+9:00 AM - 6:00 PM
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Emergency -->
+
+<div class="card shadow border-0 rounded-4">
+
+<div class="card-body">
+
+<h4 class="text-danger">
+
+Emergency Helplines
+
+</h4>
+
+<hr>
+
+<p>
+
+🚔 Police : <strong>100</strong>
+
+</p>
+
+<p>
+
+🚑 Emergency : <strong>112</strong>
+
+</p>
+
+<p>
+
+👩 Women Helpline : <strong>1091</strong>
+
+</p>
+
+<p>
+
+🚨 Cyber Crime : <strong>1930</strong>
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= SOCIAL MEDIA ================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container text-center">
+
+<h2>
+
+Follow Us
+
+</h2>
+
+<p class="text-muted">
+
+Stay connected with Women Safety AI.
+
+</p>
+
+<div class="mt-4">
+
+<a href="#" class="btn btn-outline-primary btn-lg mx-2">
+
+<i class="fab fa-facebook-f"></i>
+
+</a>
+
+<a href="#" class="btn btn-outline-info btn-lg mx-2">
+
+<i class="fab fa-twitter"></i>
+
+</a>
+
+<a href="#" class="btn btn-outline-danger btn-lg mx-2">
+
+<i class="fab fa-instagram"></i>
+
+</a>
+
+<a href="#" class="btn btn-outline-dark btn-lg mx-2">
+
+<i class="fab fa-github"></i>
+
+</a>
+
+<a href="#" class="btn btn-outline-primary btn-lg mx-2">
+
+<i class="fab fa-linkedin"></i>
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= MAP ================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="text-center mb-4">
+
+Our Location
+
+</h2>
+
+<div class="ratio ratio-16x9 shadow rounded">
+
+<iframe
+src="https://www.google.com/maps?q=India&output=embed"
+loading="lazy"
+allowfullscreen>
+
+</iframe>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FAQ ================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="text-center mb-5">
+
+Frequently Asked Questions
+
+</h2>
+
+<div class="accordion" id="faqAccordion">
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button
+class="accordion-button"
+data-bs-toggle="collapse"
+data-bs-target="#faq1">
+
+What is Women Safety AI?
+
+</button>
+
+</h2>
+
+<div
+id="faq1"
+class="accordion-collapse collapse show">
+
+<div class="accordion-body">
+
+Women Safety AI is an AI-powered web application that helps users
+analyze emergency situations and provides safety guidance.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button
+class="accordion-button collapsed"
+data-bs-toggle="collapse"
+data-bs-target="#faq2">
+
+Is my data secure?
+
+</button>
+
+</h2>
+
+<div
+id="faq2"
+class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Yes. User information and emergency history are securely stored
+using SQLite database.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button
+class="accordion-button collapsed"
+data-bs-toggle="collapse"
+data-bs-target="#faq3">
+
+Can I use this on mobile?
+
+</button>
+
+</h2>
+
+<div
+id="faq3"
+class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Yes. The website is fully responsive and works on desktop,
+tablet, and mobile devices.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

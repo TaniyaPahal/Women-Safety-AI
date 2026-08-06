@@ -1,0 +1,393 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | Women Safety AI{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="row">
+
+<!-- Left Profile Card -->
+
+<div class="col-lg-4">
+
+<div class="card shadow-lg border-0 rounded-4">
+
+<div class="card-body text-center">
+
+<img
+src="{{ url_for('static', filename='icons/profile.png') }}"
+class="rounded-circle mb-3"
+width="160"
+height="160">
+
+<h3>
+
+{{ user.name if user else "Demo User" }}
+
+</h3>
+
+<p class="text-muted">
+
+Women Safety AI User
+
+</p>
+
+<hr>
+
+<div class="d-grid gap-2">
+
+<a
+href="/edit-profile"
+class="btn btn-primary">
+
+<i class="fa-solid fa-user-pen"></i>
+
+Edit Profile
+
+</a>
+
+<a
+href="/change-password"
+class="btn btn-warning">
+
+<i class="fa-solid fa-lock"></i>
+
+Change Password
+
+</a>
+
+<a
+href="/logout"
+class="btn btn-danger">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="card shadow border-0 rounded-4 mt-4">
+
+<div class="card-body">
+
+<h5>
+
+Account Statistics
+
+</h5>
+
+<hr>
+
+<p>
+
+Total Predictions
+
+<span class="float-end">
+
+{{ total_predictions|default(0) }}
+
+</span>
+
+</p>
+
+<p>
+
+Safe Cases
+
+<span class="float-end text-success">
+
+{{ safe_count|default(0) }}
+
+</span>
+
+</p>
+
+<p>
+
+Danger Cases
+
+<span class="float-end text-danger">
+
+{{ danger_count|default(0) }}
+
+</span>
+
+</p>
+
+<p>
+
+Member Since
+
+<span class="float-end">
+
+2026
+
+</span>
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Right Information -->
+
+<div class="col-lg-8">
+
+<div class="card shadow-lg border-0 rounded-4">
+
+<div class="card-header bg-primary text-white">
+
+<h4>
+
+Personal Information
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<table class="table">
+
+<tr>
+
+<th width="35%">
+
+Full Name
+
+</th>
+
+<td>
+
+{{ user.name if user else "Demo User" }}
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>
+
+Email
+
+</th>
+
+<td>
+
+{{ user.email if user else "demo@gmail.com" }}
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>
+
+Phone Number
+
+</th>
+
+<td>
+
+{{ user.phone if user else "+91 XXXXXXXXXX" }}
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>
+
+Gender
+
+</th>
+
+<td>
+
+{{ user.gender if user else "Female" }}
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>
+
+Age
+
+</th>
+
+<td>
+
+{{ user.age if user else "21" }}
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>
+
+Address
+
+</th>
+
+<td>
+
+{{ user.address if user else "Your Address" }}
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- Emergency Contact -->
+
+<div class="card shadow border-0 rounded-4 mt-4">
+
+<div class="card-header bg-danger text-white">
+
+<h4>
+
+Emergency Contact
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<p>
+
+<b>Name</b>
+
+</p>
+
+<p>
+
+{{ user.emergency_name if user else "Guardian" }}
+
+</p>
+
+</div>
+
+<div class="col-md-6">
+
+<p>
+
+<b>Phone</b>
+
+</p>
+
+<p>
+
+{{ user.emergency_phone if user else "+91 XXXXXXXXXX" }}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Account Security -->
+
+<div class="card shadow border-0 rounded-4 mt-4">
+
+<div class="card-header bg-success text-white">
+
+<h4>
+
+Account Security
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+Password Strength
+
+</p>
+
+<div class="progress">
+
+<div
+class="progress-bar bg-success"
+style="width:90%;">
+
+90%
+
+</div>
+
+</div>
+
+<br>
+
+<p>
+
+Email Verification
+
+<span class="badge bg-success">
+
+Verified
+
+</span>
+
+</p>
+
+<p>
+
+Two-Factor Authentication
+
+<span class="badge bg-warning text-dark">
+
+Coming Soon
+
+</span>
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

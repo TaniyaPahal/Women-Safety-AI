@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block title %}AI Risk Prediction{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Heading -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold text-primary">
+
+            <i class="fa-solid fa-brain"></i>
+
+            AI Risk Prediction
+
+        </h1>
+
+        <p class="text-muted">
+
+            Enter your situation below and let AI analyze the risk level.
+
+        </p>
+
+    </div>
+
+    <div class="row">
+
+        <!-- Prediction Form -->
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h4>
+
+                        Analyze Situation
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form action="/predict" method="POST">
+
+                        <!-- Message -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                Describe Your Situation
+
+                            </label>
+
+                            <textarea
+
+                                name="message"
+
+                                rows="8"
+
+                                class="form-control"
+
+                                placeholder="Example: Someone is following me while I am walking alone..."
+
+                                required></textarea>
+
+                        </div>
+
+                        <!-- Buttons -->
+
+                        <div class="d-flex gap-3">
+
+                            <button
+
+                                class="btn btn-primary btn-lg">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                Predict
+
+                            </button>
+
+                            <button
+
+                                type="reset"
+
+                                class="btn btn-secondary btn-lg">
+
+                                <i class="fa-solid fa-rotate"></i>
+
+                                Reset
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Side Information -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow border-0 rounded-4 mb-4">
+
+                <div class="card-body">
+
+                    <h4 class="text-success">
+
+                        AI Prediction Levels
+
+                    </h4>
+
+                    <hr>
+
+                    <p>
+
+                        <span class="badge bg-success">
+
+                            SAFE
+
+                        </span>
+
+                        Normal situation detected.
+
+                    </p>
+
+                    <p>
+
+                        <span class="badge bg-warning text-dark">
+
+                            ALERT
+
+                        </span>
+
+                        Be careful and stay alert.
+
+                    </p>
+
+                    <p>
+
+                        <span class="badge bg-danger">
+
+                            DANGER
+
+                        </span>
+
+                        Immediate action is recommended.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow border-0 rounded-4">
+
+                <div class="card-body">
+
+                    <h4 class="text-danger">
+
+                        Emergency Numbers
+
+                    </h4>
+
+                    <hr>
+
+                    <p>
+
+                        🚔 Police : <strong>100</strong>
+
+                    </p>
+
+                    <p>
+
+                        🚨 Emergency : <strong>112</strong>
+
+                    </p>
+
+                    <p>
+
+                        👩 Women Helpline : <strong>1091</strong>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- AI Tips -->
+
+    <div class="row mt-5">
+
+        <div class="col-lg-12">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h4>
+
+                        AI Safety Tips
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-4">
+
+                            <div class="text-center">
+
+                                <i class="fa-solid fa-location-dot fa-3x text-danger mb-3"></i>
+
+                                <h5>
+
+                                    Share Location
+
+                                </h5>
+
+                                <p>
+
+                                    Share your live location with trusted contacts.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="text-center">
+
+                                <i class="fa-solid fa-phone-volume fa-3x text-primary mb-3"></i>
+
+                                <h5>
+
+                                    Keep Phone Ready
+
+                                </h5>
+
+                                <p>
+
+                                    Keep emergency contacts easily accessible.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="text-center">
+
+                                <i class="fa-solid fa-user-shield fa-3x text-success mb-3"></i>
+
+                                <h5>
+
+                                    Stay Alert
+
+                                </h5>
+
+                                <p>
+
+                                    Avoid isolated places and trust your instincts.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

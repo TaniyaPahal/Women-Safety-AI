@@ -1,0 +1,17 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+venv/
+env/
+
+# Database and Model binaries (optional if you want to keep them ignored or tracked)
+database/database.db
+ml/model.pkl
+ml/vectorizer.pkl
+
+# IDE specific files
+.vscode/
+.idea/

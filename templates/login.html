@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Women Safety AI{% endblock %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+}
+
+.login-card{
+    border:none;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.95);
+}
+
+.login-image{
+    font-size:140px;
+    color:#e91e63;
+}
+
+</style>
+
+<div class="container">
+
+<div class="row justify-content-center align-items-center"
+style="min-height:90vh;">
+
+<div class="col-lg-10">
+
+<div class="card login-card shadow-lg">
+
+<div class="row g-0">
+
+<!-- Left Side -->
+
+<div class="col-lg-6 d-none d-lg-flex
+align-items-center justify-content-center
+text-center p-5">
+
+<div>
+
+<i class="fa-solid fa-shield-heart login-image"></i>
+
+<h2 class="fw-bold mt-4">
+
+Women Safety AI
+
+</h2>
+
+<p class="text-muted">
+
+Secure your journey with Artificial Intelligence.
+
+Stay Safe. Stay Smart.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Right Side -->
+
+<div class="col-lg-6">
+
+<div class="card-body p-5">
+
+<div class="text-center mb-4">
+
+<h2 class="fw-bold">
+
+Login
+
+</h2>
+
+<p class="text-muted">
+
+Sign in to continue
+
+</p>
+
+</div>
+
+<form action="/login" method="POST">
+
+<!-- Email -->
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Email Address
+
+</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+
+<i class="fa-solid fa-envelope"></i>
+
+</span>
+
+<input
+type="email"
+class="form-control"
+name="email"
+placeholder="Enter Email"
+required>
+
+</div>
+
+</div>
+
+<!-- Password -->
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Password
+
+</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+
+<i class="fa-solid fa-lock"></i>
+
+</span>
+
+<input
+type="password"
+class="form-control"
+id="password"
+name="password"
+placeholder="Enter Password"
+required>
+
+<button
+class="btn btn-outline-secondary"
+type="button"
+onclick="togglePassword()">
+
+<i
+id="eye"
+class="fa-solid fa-eye">
+
+</i>
+
+</button>
+
+</div>
+
+</div>
+
+<!-- Remember -->
+
+<div class="d-flex justify-content-between mb-4">
+
+<div>
+
+<input
+type="checkbox"
+name="remember">
+
+Remember Me
+
+</div>
+
+<a href="#">
+
+Forgot Password?
+
+</a>
+
+</div>
+
+<!-- Login -->
+
+<div class="d-grid">
+
+<button
+id="loginBtn"
+class="btn btn-primary btn-lg">
+
+<i class="fa-solid fa-right-to-bracket"></i>
+
+Login
+
+</button>
+
+</div>
+
+</form>
+
+<hr>
+
+<div class="text-center">
+
+Don't have an account?
+
+<a href="/register">
+
+Register Here
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+let pass=document.getElementById("password");
+
+let eye=document.getElementById("eye");
+
+if(pass.type==="password"){
+
+pass.type="text";
+
+eye.classList.replace("fa-eye","fa-eye-slash");
+
+}
+
+else{
+
+pass.type="password";
+
+eye.classList.replace("fa-eye-slash","fa-eye");
+
+}
+
+}
+
+// Loading Button
+
+document.querySelector("form").addEventListener("submit",function(){
+
+let btn=document.getElementById("loginBtn");
+
+btn.innerHTML='<span class="spinner-border spinner-border-sm"></span> Logging in...';
+
+btn.disabled=true;
+
+});
+
+</script>
+
+{% endblock %}

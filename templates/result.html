@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result | Women Safety AI{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Heading -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold text-primary">
+
+            <i class="fa-solid fa-robot"></i>
+
+            AI Prediction Result
+
+        </h1>
+
+        <p class="text-muted">
+
+            Machine Learning Analysis Report
+
+        </p>
+
+    </div>
+
+    <div class="row">
+
+        <!-- Prediction Card -->
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h4>
+
+                        Prediction Details
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <!-- User Message -->
+
+                    <h5>
+
+                        User Message
+
+                    </h5>
+
+                    <div class="alert alert-light border">
+
+                        {{ message }}
+
+                    </div>
+
+                    <hr>
+
+                    <!-- Risk Level -->
+
+                    <h5>
+
+                        Risk Level
+
+                    </h5>
+
+                    {% if prediction == "Danger" %}
+
+                    <div class="alert alert-danger">
+
+                        <h3>
+
+                            🚨 DANGER
+
+                        </h3>
+
+                        Immediate action is required.
+
+                    </div>
+
+                    {% elif prediction == "Alert" %}
+
+                    <div class="alert alert-warning">
+
+                        <h3>
+
+                            ⚠ ALERT
+
+                        </h3>
+
+                        Stay alert and avoid risky situations.
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="alert alert-success">
+
+                        <h3>
+
+                            ✅ SAFE
+
+                        </h3>
+
+                        No immediate danger detected.
+
+                    </div>
+
+                    {% endif %}
+
+                    <!-- Confidence -->
+
+                    <h5 class="mt-4">
+
+                        Confidence Score
+
+                    </h5>
+
+                    <div class="progress mb-4">
+
+                        <div
+                            class="progress-bar bg-success"
+                            role="progressbar"
+                            style="width: {{ confidence }}%;">
+
+                            {{ confidence }}%
+
+                        </div>
+
+                    </div>
+
+                    <!-- Advice -->
+
+                    <h5>
+
+                        AI Safety Advice
+
+                    </h5>
+
+                    <div class="card bg-light">
+
+                        <div class="card-body">
+
+                            {{ advice }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Sidebar -->
+
+        <div class="col-lg-4">
+
+            <!-- Emergency Numbers -->
+
+            <div class="card shadow border-0 rounded-4 mb-4">
+
+                <div class="card-header bg-danger text-white">
+
+                    <h5>
+
+                        Emergency Numbers
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+
+                        🚔 Police : <strong>100</strong>
+
+                    </p>
+
+                    <p>
+
+                        🚑 Emergency : <strong>112</strong>
+
+                    </p>
+
+                    <p>
+
+                        👩 Women Helpline : <strong>1091</strong>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Quick Actions -->
+
+            <div class="card shadow border-0 rounded-4">
+
+                <div class="card-header bg-success text-white">
+
+                    <h5>
+
+                        Quick Actions
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body d-grid gap-3">
+
+                    <a
+                        href="/predict"
+                        class="btn btn-primary">
+
+                        <i class="fa-solid fa-rotate"></i>
+
+                        Analyze Again
+
+                    </a>
+
+                    <a
+                        href="/history"
+                        class="btn btn-warning">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        View History
+
+                    </a>
+
+                    <a
+                        href="/dashboard"
+                        class="btn btn-success">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        Dashboard
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Safety Tips -->
+
+    <div class="card shadow-lg border-0 mt-5">
+
+        <div class="card-header bg-dark text-white">
+
+            <h4>
+
+                AI Recommended Safety Tips
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-4 text-center">
+
+                    <i class="fa-solid fa-location-dot fa-3x text-danger mb-3"></i>
+
+                    <h5>
+
+                        Share Location
+
+                    </h5>
+
+                    <p>
+
+                        Share your live location with trusted contacts.
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-center">
+
+                    <i class="fa-solid fa-phone-volume fa-3x text-primary mb-3"></i>
+
+                    <h5>
+
+                        Keep Phone Ready
+
+                    </h5>
+
+                    <p>
+
+                        Keep emergency contacts accessible.
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-center">
+
+                    <i class="fa-solid fa-user-shield fa-3x text-success mb-3"></i>
+
+                    <h5>
+
+                        Stay Calm
+
+                    </h5>
+
+                    <p>
+
+                        Move to a safe place and seek help immediately.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
