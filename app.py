@@ -1,10 +1,17 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 import sqlite3
 from datetime import datetime
+import joblib
 import random
+import os
 
 app = Flask(__name__)
 app.secret_key = "women_safety_ai_secret"
+
+# -------- LOAD ML MODEL -------- #
+
+model = joblib.load("ml/model.pkl")
+vectorizer = joblib.load("ml/vectorizer.pkl")
 
 DATABASE = "database/women_safety.db"
 
@@ -293,98 +300,66 @@ def delete(id):
     return redirect("/history")
 
 
+
+
 # ---------------- PREDICT ---------------- #
 
-@app.route("/predict", methods=["GET","POST"])
+
+@app.route("/predict", methods=["GET", "POST"])
 def predict():
 
-    if request.method=="POST":
+    if request.method == "POST":
 
-        message = request.form["message"]
+        message = request.form["message"].strip()
 
-        text = message.lower()
+        features = vectorizer.transform([message])
+        result = model.predict(features)[0]
+        prediction = str(result).strip()
 
-        if "help" in text or "follow" in text or "attack" in text:
+        if hasattr(model, "predict_proba"):
+            probabilities = model.predict_proba(features)[0]
+            confidence = round(max(probabilities) * 100, 2)
+        else:
+            confidence = None
 
-            prediction = "Danger"
+        if prediction.lower() == "danger":
+            advice = "Move to a safe crowded place. Call emergency 112."
 
-            advice = """
-Move to a crowded place immediately.
-Call Police (100) or Emergency (112).
-Share your live location.
-"""
+        elif prediction.lower() == "alert":
+            advice = "Stay alert and inform a trusted person."
 
-            confidence = random.randint(90,99)
-
-        elif "alone" in text or "night" in text:
-
-            prediction = "Alert"
-
-            advice = """
-Stay alert.
-Inform a trusted person.
-Avoid isolated areas.
-"""
-
-            confidence = random.randint(75,89)
+        elif prediction.lower() == "safe":
+            advice = "No immediate danger indicators detected. Stay aware."
 
         else:
+            advice = "Unknown prediction label: " + prediction
 
-            prediction="Safe"
-
-            advice="""
-No immediate danger detected.
-Stay aware of your surroundings.
-"""
-
-            confidence=random.randint(60,75)
-
-        conn=get_db_connection()
+        conn = get_db_connection()
 
         conn.execute("""
-
-        INSERT INTO history
-
-        (user_id,message,risk,advice,date)
-
-        VALUES (?,?,?,?,?)
-
-        """,
-
-        (
-
-        session.get("user_id"),
-
-        message,
-
-        prediction,
-
-        advice,
-
-        datetime.now().strftime("%d-%m-%Y %H:%M")
-
+            INSERT INTO history
+            (user_id, message, risk, advice, date)
+            VALUES (?, ?, ?, ?, ?)
+        """, (
+            session.get("user_id"),
+            message,
+            prediction,
+            advice,
+            datetime.now().strftime("%d-%m-%Y %H:%M")
         ))
 
         conn.commit()
-
         conn.close()
 
         return render_template(
-
-        "result.html",
-
-        message=message,
-
-        prediction=prediction,
-
-        advice=advice,
-
-        confidence=confidence
-
+            "result.html",
+            message=message,
+            prediction=prediction,
+            advice=advice,
+            confidence=confidence
         )
 
     return render_template("predict.html")
-
 
 # ---------------- CHATBOT ---------------- #
 
